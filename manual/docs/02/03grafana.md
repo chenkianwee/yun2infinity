@@ -1,4 +1,4 @@
-# Visualisation with Grafana
+# Visualization with Grafana
 
 ## Install LinkSmart SensorThings Plugin
 1. Make sure you are logged in as adminstrator. Go to the menu -> Plugins. Search for FROST SensorThings API Plugin. Install the plugin

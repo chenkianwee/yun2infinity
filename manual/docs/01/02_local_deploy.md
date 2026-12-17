@@ -10,9 +10,25 @@
 
 3. [Build the jupyterbook](01installation.md#build-the-main-page-with-jupyter-book). Once built return to this tutorial.
 
-4. In the yun2infinity-<x.x.x>/docker_compose folder there is a hidden file named '.env.example'. Duplicate the file and change the name to '.env'. In the file change the DOMAIN_NAME parameter to the hostname of the raspberry pi computer. You can get the hostname of the RPI by using the 'hostname' command.
+4. In the yun2infinity-<x.x.x>/docker_compose folder there is a hidden file named '.env.example'. Duplicate the file and change the name to '.env'. You can see hidden file by using the following command.
     ```
-    DOMAIN_NAME=<hostname>
+    ls -la
+    ```
+    - copy the file with the following command
+    ```
+    cp .env.example .env
+    ```
+    - Open the file with nano. RPI os usually comes with nano installed.
+    ```
+    nano .env
+    ```
+    - if nano not installed you can install it with the following command.
+    ```
+    sudo snap install nano
+    ```
+    - In the file change the DOMAIN_NAME parameter to the hostname of the raspberry pi computer. You can get the hostname of the RPI by using the 'hostname' command.
+    ```
+    DOMAIN_NAME=<hostname>.local
     ```
 
 5. Consider making changes to the username and password of the postgresql database. You can keep the default and change the parameters accordingly if required.
@@ -22,8 +38,6 @@
     ```
 
 6. [Setup Y2I](01installation.md#setup-yun2infinity).
-
-    a. [Install TimscaleDB for improve database performance](01installation.md#optional-adds-on)
 
 7. You can now access Y2I by typing in the following in your browser.
     ```

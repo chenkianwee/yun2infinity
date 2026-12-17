@@ -135,7 +135,7 @@
     python manage.py migrate
     ```
 
-12. refer to [](054containerize) containerize section to build a new container image of the django app.
+12. refer to [](02containerize.md) containerize section to build a new container image of the django app.
 
 ## Retrieving parameters from html frontend
 - https://stackoverflow.com/questions/47465657/how-can-i-pass-values-parameters-from-html-to-django-views
