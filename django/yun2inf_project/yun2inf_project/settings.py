@@ -27,7 +27,7 @@ except KeyError as e:
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = [f'.{os.environ["DOMAIN_NAME"]}']
 
 # Application definition
 INSTALLED_APPS = [

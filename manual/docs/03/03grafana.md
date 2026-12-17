@@ -8,4 +8,4 @@ This is based on instructions from here https://grafana.com/tutorials/run-grafan
     root_url = %(protocol)s://%(domain)s:%(http_port)s/grafana/
     serve_from_sub_path = true
     ```
-2. For the nginx configuration please refer to [](056nginx)
+2. For the nginx configuration please refer to [](07nginx.md)

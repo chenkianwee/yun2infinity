@@ -85,7 +85,7 @@ YPORT=${YPORT:-8000}
 #---------------------------------------------------------
 echo
 echo 'Enter nginx Container Name'
-read -p "(default=yun2inf_nginx): " CONTAINERNAME6
+read -p "(default=yun2inf_nginx): " CONTAINERNAME5
 CONTAINERNAME5=${CONTAINERNAME5:-yun2inf_nginx}
 echo
 echo 'Enter HTTP Port for nginx'

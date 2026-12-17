@@ -8,36 +8,24 @@
 
 2. [Download and unzip Yun2Infinity](01installation.md#download-and-unzip-yun2infinity). Once dowloaded and unzipped return to this tutorial.
 
-3. change the django/yun2inf_project/yun2inf_project/settings.py and input your domain into the allowed host variable and turn off debg.
+3. [Build the jupyterbook](01installation.md#build-the-main-page-with-jupyter-book). Once built return to this tutorial.
+
+4. In the yun2infinity-<x.x.x>/docker_compose folder there is a hidden file named '.env.example'. Duplicate the file and change the name to '.env'. In the file change the DOMAIN_NAME parameter to the hostname of the raspberry pi computer. You can get the hostname of the RPI by using the 'hostname' command.
     ```
-    DEBUG = False
-    ALLOWED_HOSTS = [".<hostname>.local"]
-    ```
-4. Go to the directory django/yun2inf_project and build the image with the following command.
-    ```
-    sudo docker build . -t chenkianwee/yun2inf:<x.x.x>
+    DOMAIN_NAME=<hostname>
     ```
 
-5. On your server install docker and build the new image. After you have build the new docker image for yun2inf. Make the appropriate changes in the 'setup_yun2inf.sh'.
+5. Consider making changes to the username and password of the postgresql database. You can keep the default and change the parameters accordingly if required.
     ```
-    echo '------------------------------------------------------'
-    echo 'Trying to start django container now ...'
-    echo '------------------------------------------------------'
-    docker run -d --name "$CONTAINERNAME4"\
-        -h "$CONTAINERNAME4"\
-    	--network "yun2inf"\
-        -p $YPORT:8000\
-        -v "y2i:/yun2inf_project/www/static/"\
-        chenkianwee/yun2inf:0.0.1 !!! change this image name to the new image you have build !!! 
-    ``` 
+    DBUSER=<your username>
+    DBPASSWORD=<your password>
+    ```
 
-6. [Build the jupyterbook](01installation.md#build-the-jupyter-book-for-the-main-page). Once build return to this tutorial.
+6. [Setup Y2I](01installation.md#setup-yun2infinity).
 
-7. [Execute the setup script](01installation.md#setup-yun2infinity).
+    a. [Install TimscaleDB for improve database performance](01installation.md#optional-adds-on)
 
-    a. [Install TimscaleDB for improve database performance](01installation.md#install-timescaledb-to-improve-database-performance)
-
-8. You can now excess Y2I by typing in the following in your browser.
+7. You can now access Y2I by typing in the following in your browser.
     ```
     <hostname>.local
     ```

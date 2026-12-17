@@ -22,21 +22,17 @@ project:
         - file: docs/02/03grafana.md
         - file: docs/02/04analysis.md
         - file: docs/02/05maintain.md
-        - file: docs/02/06update.md
-        - file: docs/02/07deploy.md
+        - file: docs/02/06deploy.md
     - file: docs/03/01integration.md
       children:
-        - file: docs/03/02docker_image.md
-        - file: docs/03/03webhooks.md
-        - file: docs/03/04integrate3.md
-        - file: docs/03/05containerize.md
-        - file: docs/03/06grafana.md
-        - file: docs/03/07nginx.md
-        - file: docs/03/08replicate.md
-        - file: docs/03/09auth.md
-        - file: docs/03/10bimserver.md
-        - file: docs/03/11cesiumjs.md
-        - file: docs/03/12rpi.md
+        
+        - file: docs/03/02containerize.md
+        - file: docs/03/03grafana.md
+        - file: docs/03/04nginx.md
+        - file: docs/03/05replicate.md
+        - file: docs/03/06auth.md
+        - file: docs/03/07cesiumjs.md
+        - file: docs/03/08rpi.md
     - file: docs/04/01_archive.md
       children:
         - file: docs/04/02particle.md
@@ -46,7 +42,11 @@ project:
         - file: docs/04/06wfs.md
         - file: docs/04/07expgltf.md
         - file: docs/04/08cesium3d.md
-
+        - file: docs/04/09update.md
+        - file: docs/04/10webhooks.md
+        - file: docs/04/11integrate3.md
+        - file: docs/04/12docker_image.md
+        - file: docs/04/13bimserver.md
 site:
   options:
     folders: true

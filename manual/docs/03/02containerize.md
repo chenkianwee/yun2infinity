@@ -5,7 +5,7 @@ This instructions are based on these online tutorials.
 
 1. Create a virtual environment and install Django. <a href="https://www.djangoproject.com/download/" target="_blank">Official instructions.</a>
     ```
-    pip install Django==4.x.x
+    pip install Django==6.x.x
     ```
 2. Go to the directory you want to locate your Django project and create the Yun2Infinity project.
     ```    

@@ -1,17 +1,17 @@
 # Deploy the Stack to a Server
 
 ## Configuration on the Server
-1. Download and unzip the latest yun2infinity-x.x.x.zip file from https://github.com/chenkianwee/yun2infinity/releases/  
-2. Customize your yun2inf_book app by following the instruction in [](../050/054containerize). 
+1. [Download and unzip Yun2Infinity](01installation.md#download-and-unzip-yun2infinity). Once dowloaded and unzipped return to this tutorial.
+2. Customize your yun2inf_book app according to the description in [](../03/02containerize.md). 
     - I will make the necessary changes on my local computer, e.g. generate jupyterbook and add in new information etc. 
-    - then zip the folder and push it onto my server instance with the scp command
+    - then zip the folder and push it onto the server instance with the scp command
         ```
         scp -i pem.key /local/path/to/the/xyz.zip user@instance_ip_addr:/path/
 
         remove the -i command if your server do not require a pem.key
         ``` 
     
-7. change the yun2inf/shellscript/setup_yun2inf.sh file. Go to the "# CONFIGURE THE REVERSE PROXY OF NGINX" and change the **server name** to your domain name
+3. change the yun2inf/shellscript/setup_yun2inf.sh file. Go to the "# CONFIGURE THE REVERSE PROXY OF NGINX" and change the **server name** to your domain name
     ```
     server {
     server_name  .your_domain_name.com;

@@ -55,6 +55,8 @@ Temporary Items
 .DJANGO_SET_KEY
 .DJANGO_SECRET_KEY
 .env
+.env.*
+!.env.example
 
 #exclude build files 
 dist

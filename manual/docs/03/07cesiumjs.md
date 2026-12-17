@@ -1,6 +1,6 @@
 # Building a cesiumJS viewer with Django
 
-1. Refer to previous document for understanding the Django app (refer to this doc [[](054containerize)])
+1. Refer to previous document for understanding the Django app (refer to this doc [[](02containerize.md)])
 
 2. Go to the django/yun2inf_project folder.
 

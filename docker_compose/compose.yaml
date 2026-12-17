@@ -1,0 +1,131 @@
+services:
+  spatempdb:
+    image: kartoza/postgis:19-3.7
+    container_name: ${CONTAINERNAME1:-spatempdb}
+    hostname: ${CONTAINERNAME1:-spatempdb}
+    restart: unless-stopped
+    ports:
+      - "${DBPORT:-5432}:5432"
+    environment:
+      POSTGRES_USER: ${DBUSER:-postgres}
+      POSTGRES_PASSWORD: ${DBPASSWORD:-postgres}
+      POSTGRES_DB: ${DBNAME:-spatempdb}
+    volumes:
+      - spatempdb_volume:/var/lib/postgresql/data
+    networks:
+      - yun2inf
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DBUSER:-postgres} -d ${DBNAME:-spatempdb}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  frost:
+    image: fraunhoferiosb/frost-server:2.8.2
+    container_name: ${CONTAINERNAME2:-frost}
+    hostname: ${CONTAINERNAME2:-frost}
+    restart: unless-stopped
+    depends_on:
+      spatempdb:
+        condition: service_healthy
+    ports:
+      - "${FSPORT1:-8080}:8080"
+      - "${FSPORT2:-1883}:1883"
+    environment:
+      serviceRootUrl: ${ROOTURL:-http://localhost/frost}
+      maxTop: 10000
+      http_cors_enable: "true"
+      http_cors_allowed.origins: "*"
+      persistence_db_driver: org.postgresql.Driver
+      persistence_db_url: jdbc:postgresql://${CONTAINERNAME1:-spatempdb}:5432/${DBNAME:-spatempdb}
+      persistence_db_username: ${DBUSER:-postgres}
+      persistence_db_password: ${DBPASSWORD:-postgres}
+      persistence_autoUpdateDatabase: "true"
+      persistence_queryTimeout: 240
+      auth_provider: de.fraunhofer.iosb.ilt.frostserver.auth.basic.BasicAuthProvider
+      auth_allowAnonymousRead: ${AUTHREAD:-true}
+      auth_autoUpdateDatabase: "true"
+      auth_realmName: AuthWin
+      auth_db_jndi_datasource: jdbc/${DBNAME:-spatempdb}
+      auth_db_driver: org.postgresql.Driver
+      auth_db_url: jdbc:postgresql://${CONTAINERNAME1:-spatempdb}:5432/${DBNAME:-spatempdb}
+      auth_db_username: ${DBUSER:-postgres}
+      auth_db_password: ${DBPASSWORD:-postgres}
+      auth_db_conn_max: 20
+      auth_db_conn_idle_max: 10
+      auth_db_conn_idle_min: -1
+      plugins.openApi.enable: "true"
+    networks:
+      - yun2inf
+
+  grafana:
+    image: grafana/grafana:13.4.0-ubuntu
+    container_name: ${CONTAINERNAME3:-grafana_viz}
+    hostname: ${CONTAINERNAME3:-grafana_viz}
+    profiles:
+      - viewer_graph
+      - viewer3d_graph
+    restart: unless-stopped
+    ports:
+      - "${GPORT:-3000}:3000"
+    environment:
+      GF_FEATURE_TOGGLES_ENABLE: publicDashboards
+      DOMAIN_NAME: ${DOMAIN_NAME:-localhost}
+    volumes:
+      - ../grafana/defaults_template.ini:/usr/share/grafana/conf/defaults.ini:ro
+    networks:
+      - yun2inf
+
+  yun2inf_proj:
+    image: chenkianwee/yun2inf:0.0.12
+    container_name: ${CONTAINERNAME4:-yun2inf_proj}
+    hostname: ${CONTAINERNAME4:-yun2inf_proj}
+    profiles:
+      - viewer3d
+      - viewer3d_graph
+    restart: unless-stopped
+    ports:
+      - "${YPORT:-8000}:8000"
+    environment:
+      DOMAIN_NAME: ${DOMAIN_NAME:-localhost}
+    volumes:
+      - y2i:/yun2inf_project/www/static/
+    networks:
+      - yun2inf
+
+  nginx:
+    image: nginx:1.30.9-alpine-slim
+    container_name: ${CONTAINERNAME5:-yun2inf_nginx}
+    hostname: ${CONTAINERNAME5:-yun2inf_nginx}
+    restart: unless-stopped
+    depends_on:
+      - frost
+    ports:
+      - "${NPORT:-80}:80"
+      - "443:443"
+    environment:
+      CONTAINERNAME2: ${CONTAINERNAME2:-frost}
+      CONTAINERNAME3: ${CONTAINERNAME3:-grafana_viz}
+      CONTAINERNAME4: ${CONTAINERNAME4:-yun2inf_proj}
+      DOMAIN_NAME: ${DOMAIN_NAME:-localhost}
+      # Restrict envsubst to only these variables so Nginx's own $host, $http_upgrade, etc. aren't wiped out
+      NGINX_ENVSUBST_FILTER: ^(CONTAINERNAME|DOMAIN_NAME)
+    volumes:
+      - y2i:/yun2inf_project/www/static/:ro
+      - letsencrypt:/etc/letsencrypt
+      - /var/log/nginx:/var/log/nginx
+      - ../jupyterbook/yun2inf_book/_build/html:/var/www/yun2inf_html:ro
+      - ../nginx/yun2inf.conf.template:/etc/nginx/templates/default.conf.template:ro
+      - ../nginx/security_header.conf:/etc/nginx/security_header.conf:ro
+    networks:
+      - yun2inf
+
+networks:
+  yun2inf:
+    name: yun2inf
+    driver: bridge
+
+volumes:
+  spatempdb_volume:
+  y2i:
+  letsencrypt:

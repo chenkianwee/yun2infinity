@@ -1,48 +1,15 @@
 # Preparing 3Dtiles for csviewer
 
 ## Setup the Y2I software stack using docker
-1. Download the latest Y2I release <a href="https://github.com/chenkianwee/yun2infinity/releases" target="_blank">here</a>. Unzip the file. You will see the following folders.
-    ```
-    yun2infinity-x.x.x
-    |-- bimserver
-    |-- django
-    |-- example
-    |-- grafana
-    |-- jupyterbook
-    |-- nginx
-    |-- shellscript
-    |-- LICENSE
-    |-- README.md
-    ```
-2. Go to the django/yun2inf_project folder.
-    ```
-    cd django/yun2inf_project
-    ```
-    - build the docker container using the 'Dockerfile'. Install Docker <a href="https://docs.docker.com/engine/install/" target="_blank">here</a>.
-        ```
-        sudo docker build . -t your-username/yun2inf:x.x.x
-        ```
-3. Now go to the shellscript/setup_yun2inf.sh and change the container name of the django container 
-    ```
-    echo '------------------------------------------------------'
-    echo 'Trying to start django container now ...'
-    echo '------------------------------------------------------'
-    docker run -d --name "$CONTAINERNAME4"\
-        -h "$CONTAINERNAME4"\
-        --network "yun2inf"\
-        -p $YPORT:8000\
-        -v "y2i:/yun2inf_project/www/static/"\
-        your-username/yun2inf:x.x.x # CHANGE THIS LINE TO THE CONTAINER NAME YOU HAVE BUILT
-    ```
-4. Execute the setup_yun2inf.sh script using the following command. Use default for all the parameters. If you are using ubuntu you might have to stop apache2 from running using systemctl before executing the setup script.
-    ```
-    sudo systemctl stop apache2
-    ```
-    ```
-    sudo sh setup_yun2inf.sh
-    ```
+1. [Download and unzip Yun2Infinity](01installation.md#download-and-unzip-yun2infinity). Once dowloaded and unzipped return to this tutorial.
 
-5. Once the setup is complete you can go to localhost/csviewer to see the 3D view.
+2. [Build the jupyterbook](01installation.md#build-the-main-page-with-jupyter-book). Once built return to this tutorial.
+
+3. [Setup Y2I](01installation.md#setup-yun2infinity). [Use the viewer3d_graph profile](01installation.md#other-profiles-setup)
+    ```
+    sudo docker compose --profile viewer3d_graph up -d
+    ```
+4. Once the setup is complete you can go to localhost/csviewer to see the 3D view.
 
 ## Change the 3D tiles 
 1. Lets create a simple box using the python script below.
@@ -383,5 +350,5 @@
     ```
     sudo docker restart yun2inf_nginx
     ```
-6. For processing GLB exported from FreeCAD, please refer to the example script in yun2infinity-x.x.x/example/write3dtiles1.1/write_freecad_gltftile.py
+6. For processing GLB exported from FreeCAD, please refer to the example script in yun2infinity-<x.x.x>/example/write3dtiles1.1/write_freecad_gltftile.py
     - you can change the paramters in the script and use it to process the .glb exported from your freecad file. Follow step 2-5 in this section to visualize the file in your app.
