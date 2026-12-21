@@ -25,14 +25,12 @@ project:
         - file: docs/02/06deploy.md
     - file: docs/03/01integration.md
       children:
-        
         - file: docs/03/02containerize.md
         - file: docs/03/03grafana.md
         - file: docs/03/04nginx.md
         - file: docs/03/05replicate.md
         - file: docs/03/06auth.md
         - file: docs/03/07cesiumjs.md
-        - file: docs/03/08rpi.md
     - file: docs/04/01_archive.md
       children:
         - file: docs/04/02particle.md
