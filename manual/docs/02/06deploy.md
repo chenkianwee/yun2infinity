@@ -69,16 +69,16 @@
     0 3,15 * * * /usr/bin/docker exec yun2inf_nginx certbot renew --quiet --deploy-hook "nginx -s reload"
     ```
 
-~~6. uncomment this line in the /etc/nginx/conf.d/nginx.conf file.~~
+6. uncomment this line in the /etc/nginx/conf.d/nginx.conf file.
     ```
     server_tokens   off;
     ```
-~~7. uncomment these two lines in each location block in the /etc/nginx/conf.d/nginx.conf file.~~
+7. uncomment these two lines in each location block in the /etc/nginx/conf.d/nginx.conf file.
     ```
     proxy_set_header      X-Forwarded-Proto $scheme;
     proxy_set_header      X-Forwarded-For $proxy_add_x_forwarded_for;
     ```
-~~8. add more security to the /etc/nginx/conf.d/nginx.conf file by including the following commands in both the http and https server block (https://serverfault.com/questions/874936/adding-hsts-to-nginx-config).~~
+8. add more security to the /etc/nginx/conf.d/nginx.conf file by including the following commands in both the http and https server block (https://serverfault.com/questions/874936/adding-hsts-to-nginx-config).
     - make changes to the add_header Strict-Transport-Security "max-age=300;" always; increase the max-age=31536000 (a year) in the /etc/nginx/security_header.conf as you feel more confident everything is working.
     ```
     server {
