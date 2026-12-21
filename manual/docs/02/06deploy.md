@@ -1,81 +1,35 @@
 # Deploy the Stack to a Server
+- Guide is written based on these resources
+    - [FROST server settings](https://github.com/FraunhoferIOSB/FROST-Server/issues/235)
 
 ## Configuration on the Server
-1. [Download and unzip Yun2Infinity](01installation.md#download-and-unzip-yun2infinity). Once dowloaded and unzipped return to this tutorial.
-2. Customize your yun2inf_book app according to the description in [](../03/02containerize.md). 
-    - I will make the necessary changes on my local computer, e.g. generate jupyterbook and add in new information etc. 
-    - then zip the folder and push it onto the server instance with the scp command
-        ```
-        scp -i pem.key /local/path/to/the/xyz.zip user@instance_ip_addr:/path/
+1. [Download and unzip Yun2Infinity](01installation.md#download-and-unzip-yun2infinity) onto your local laptop. Once dowloaded and unzipped return to this tutorial.
 
-        remove the -i command if your server do not require a pem.key
-        ``` 
+2. Customize your Django app and Jupyterbook landing page refer to the description in [](../03/02containerize.md) for information. 
     
-3. change the yun2inf/shellscript/setup_yun2inf.sh file. Go to the "# CONFIGURE THE REVERSE PROXY OF NGINX" and change the **server name** to your domain name
+3. In the yun2infinity-<x.x.x>/docker_compose folder there is a hidden file named ‘.env.example’. Duplicate the file and change the name to ‘.env’. Depending on which OS you are on you will need to configure your file explorer to see hidden files. In the file change the DOMAIN_NAME parameter to your domain name.
     ```
-    server {
-    server_name  .your_domain_name.com;
-    listen       80;
-    access_log  /var/log/nginx/host.access.log;
-    error_log  /var/log/nginx/host.access.log;
-    }
-
+    DOMAIN_NAME=you_domain_name.com
     ```
-8. change the yun2inf/shellscript/setup_yun2inf.sh file. Go to the "# CONFIGURE THE REVERSE PROXY OF NGINX" and change the **proxy_redirect** from "http://localhost" to your domain name. Based on this post https://github.com/FraunhoferIOSB/FROST-Server/issues/235
+    - Also change the username and password to your postgres database
     ```
-    location /frost/ {
-	proxy_pass		    http://$CONTAINERNAME2:8080/FROST-Server/;
-	proxy_redirect      http://$CONTAINERNAME2:8080 http://localhost;
-    proxy_read_timeout  240;
-
-    proxy_set_header   Host \$host;
-    }
+    DBUSER=<your username>
+    DBPASSWORD=<your password>
     ```
-9. change the yun2inf/grafana/defaults.ini **domain** to your domain name
+    - Consider changing the AUTHREAD parameter to false, so that people will require  password to read from your frost server
     ```
-    [server]
-    # Protocol (http, https, h2, socket)
-    protocol = http
-
-    # The ip address to bind to, empty will bind to all interfaces
-    http_addr =
-
-    # The http port to use
-    http_port = 3000
-
-    # The public facing domain name used to access grafana from a browser
-    domain = your_domain_name.com
-
-    # Redirect to correct domain if host header does not match domain
-    # Prevents DNS rebinding attacks
-    enforce_domain = false
-    ```
-10. change the yun2inf/django/yun2inf_project/yun2inf_project/settings.py and input your domain into the allowed host variable and turn off debg.
-    ```
-    DEBUG = False
-    ALLOWED_HOSTS = [".your_domain_name.com"]
+    AUTHREAD=false
     ```
 
-11. On your server install docker and build the new image. After you have build the new docker image for yun2inf. Make the appropriate changes in the 'setup_yun2inf.sh'.
+4. Once you are done with the necessary changes on your local computer, e.g. generate jupyterbook and add in new information etc. 
+    - then zip the folder and push it onto the server instance with the scp command
     ```
-    echo '------------------------------------------------------'
-    echo 'Trying to start django container now ...'
-    echo '------------------------------------------------------'
-    docker run -d --name "$CONTAINERNAME4"\
-        -h "$CONTAINERNAME4"\
-    	--network "yun2inf"\
-        -p $YPORT:8000\
-        -v "y2i:/yun2inf_project/www/static/"\
-        chenkianwee/yun2inf:0.0.1 !!! change this image name to the new image you have build !!! 
+    scp -i pem.key /local/path/to/the/xyz.zip user@instance_ip_addr:/path/
+
+    remove the -i command if your server do not require a pem.key
     ``` 
-12. cd to the shellscript directory
-    ```
-    cd shellscript
-    ```
-13. execute the setup_yun2inf.sh and follow the instructions from the prompt.
-    ```
-    sudo sh setup_yun2inf.sh
-    ```
+5. On the server instance [Setup Y2I](01installation.md#setup-yun2infinity).
+
 ## Accessing your site over HTTPS with SSL/TLS certificate
 - ssl certificate
     - https://realpython.com/django-nginx-gunicorn/#turning-on-https
@@ -100,26 +54,31 @@
     ```
     certbot --nginx
     ```
-4. Configure a crontab for autorenewal with this command 
-    ```
-    crontab -e
-    
-    0   12  *   *   *   certbot renew --quiet
-    ```
-5. do a renew dry run to make sure renewal will work.
+
+4. do a renew dry run to make sure renewal will work.
     ```
     certbot renew --dry-run
     ```
-6. uncomment this line in the /etc/nginx/conf.d/nginx.conf file.
+
+5. Configure a crontab for autorenewal with this command. Exit the container. 
+    ```
+    sudo crontab -e
+    ```
+    - add this task into the crontab
+    ```
+    0 3,15 * * * /usr/bin/docker exec yun2inf_nginx certbot renew --quiet --deploy-hook "nginx -s reload"
+    ```
+
+~~6. uncomment this line in the /etc/nginx/conf.d/nginx.conf file.~~
     ```
     server_tokens   off;
     ```
-7. uncomment these two lines in each location block in the /etc/nginx/conf.d/nginx.conf file.
+~~7. uncomment these two lines in each location block in the /etc/nginx/conf.d/nginx.conf file.~~
     ```
     proxy_set_header      X-Forwarded-Proto $scheme;
     proxy_set_header      X-Forwarded-For $proxy_add_x_forwarded_for;
     ```
-8. add more security to the /etc/nginx/conf.d/nginx.conf file by including the following commands in both the http and https server block (https://serverfault.com/questions/874936/adding-hsts-to-nginx-config).
+~~8. add more security to the /etc/nginx/conf.d/nginx.conf file by including the following commands in both the http and https server block (https://serverfault.com/questions/874936/adding-hsts-to-nginx-config).~~
     - make changes to the add_header Strict-Transport-Security "max-age=300;" always; increase the max-age=31536000 (a year) in the /etc/nginx/security_header.conf as you feel more confident everything is working.
     ```
     server {

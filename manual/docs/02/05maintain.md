@@ -4,7 +4,12 @@ You have to get into the container hosting the PostgreSQL.
     $ sudo docker exec -it container_name bash
 
 ## Backup and Restore database
-This instructions are based on the official timescaleDB documentation [here](https://docs.timescale.com/self-hosted/latest/backup-and-restore/) and [here](https://docs.timescale.com/migrate/latest/pg-dump-and-restore/pg-dump-restore-from-timescaledb/) 
+This instructions are based on the official timescaleDB documentation [here](https://docs.timescale.com/self-hosted/latest/backup-and-restore/).
+
+1. Enter the spatempdb container running your postgresql.
+    ```
+    sudo docker exec -it spatempdb bash
+    ```
 1. Backup your database with pg_dump
     ```
     pg_dumpall --dbname="postgres://username@localhost:5432/spatempdb"  --quote-all-identifiers --roles-only --file=roles.sql

@@ -98,7 +98,7 @@ I am using [Docker](https://www.docker.com/) for running the database. So you wi
     ```
 
 ## Optional add-ons
-1. Install Timescaledb to improve database performance. Go to shellscript directory. Follow the instruction accordingly to install timescaledb into your database.
+1. Install Timescaledb to improve database performance. Go to shellscript directory. Follow the instruction accordingly to install timescaledb into your database. The shellscript is written based on instructions from [tigerdata.com](https://www.tigerdata.com/docs/get-started/choose-your-path/install-timescaledb)
     ```
     sudo sh install_tsdb.sh
     ```

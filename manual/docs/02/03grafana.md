@@ -1,9 +1,9 @@
 # Visualization with Grafana
 
 ## Install LinkSmart SensorThings Plugin
-1. Make sure you are logged in as adminstrator. Go to the menu -> Plugins. Search for FROST SensorThings API Plugin. Install the plugin
+1. Make sure you are logged in as adminstrator. Go to the menu -> Administration -> Plugins and data. Search for FROST SensorThings API Plugin. Install the plugin
 
-2. Go to menu -> Data sources. Click on Add data source. Search for FROST SensorThings API Plugin.
+2. Go to menu -> Connections -> Data sources -> Add data source. Click on Add data source. Search for FROST SensorThings API Plugin.
 3. Fill in the necessary parameters to create the data source. You should get a success msg if you fill in everything correctly.
     ```
     Name: Name of your data source

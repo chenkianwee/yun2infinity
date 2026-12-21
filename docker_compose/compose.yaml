@@ -113,7 +113,8 @@ services:
     volumes:
       - y2i:/yun2inf_project/www/static/:ro
       - letsencrypt:/etc/letsencrypt
-      - /var/log/nginx:/var/log/nginx
+      - ../nginx/conf.d:/etc/nginx/conf.d
+      - ../nginx/log:/var/log/nginx
       - ../jupyterbook/yun2inf_book/_build/html:/var/www/yun2inf_html:ro
       - ../nginx/yun2inf.conf.template:/etc/nginx/templates/default.conf.template:ro
       - ../nginx/security_header.conf:/etc/nginx/security_header.conf:ro
