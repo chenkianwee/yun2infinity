@@ -18,8 +18,11 @@
 1. Go to the side bar, Create -> Dashboard -> Add new panel.
 2. At the datasource tab, choose the Sensorthing datasource that you have setup.
 3. Basic -> Select Entrypoint. You will be able to choose the Things and its datastreams.
-
-## Dual Axis
+4. You can also go to Advanced and enter the URL manually. Change the Datastreams id accordingly.
+    ```
+    /Datastreams(XX)/Observations?$orderby=phenomenonTime asc
+    ```
+## Dual Axis 
 - https://community.grafana.com/t/secondary-axis-option-vanished/77745
 
 1. Go to overrides -> add a property -> Axis > Placement -> Right
